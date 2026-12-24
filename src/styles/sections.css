@@ -174,14 +174,73 @@
   background-color: var(--bg-primary);
 }
 
+.hero-stage {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--bg-primary);
+}
+
+/* Unified seamless portrait bleeding softly into the hero canvas */
+.hero-backdrop {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  inline-size: min(58vw, 760px);
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hero-backdrop img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: 50% 34%;
+  filter: grayscale(100%) contrast(0.92) brightness(0.68);
+  opacity: 0.72;
+  transition: filter 360ms var(--ease-standard), opacity 360ms var(--ease-standard);
+}
+
+/* Gentle multi-directional fade so the portrait dissolves seamlessly across the hero */
+.hero-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      to right,
+      var(--bg-primary) 0%,
+      rgba(8, 8, 8, 0.94) 16%,
+      rgba(8, 8, 8, 0.4) 34%,
+      rgba(8, 8, 8, 0.08) 62%,
+      rgba(8, 8, 8, 0.35) 86%,
+      var(--bg-primary) 100%
+    ),
+    linear-gradient(
+      to bottom,
+      var(--bg-primary) 0%,
+      rgba(8, 8, 8, 0.25) 18%,
+      transparent 35%,
+      transparent 70%,
+      var(--bg-primary) 100%
+    );
+}
+
+.hero:hover .hero-backdrop img {
+  filter: grayscale(42%) contrast(0.96) brightness(0.72) saturate(0.55);
+  opacity: 0.8;
+}
+
 .hero-grid {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 1.18fr) minmax(300px, 0.92fr);
   align-items: stretch;
 }
 
 .hero-main {
-  padding-block: clamp(2.25rem, 5vw, 3.75rem) clamp(2.5rem, 5.5vw, 4rem);
+  padding-block: clamp(3rem, 6.5vw, 5.25rem) clamp(3rem, 6.5vw, 5rem);
   padding-inline-end: clamp(0rem, 4vw, 3.5rem);
   display: flex;
   flex-direction: column;
@@ -248,82 +307,13 @@
   gap: 0.75rem;
 }
 
-/* Right Column — Editorial Portrait & Fallback Spec Panel */
+/* Right Column — Fallback Spec Panel (used only when avatarUrl is null) */
 .hero-side {
-  border-inline-start: 1px solid var(--border-strong);
   padding-block: clamp(2.25rem, 5vw, 3.5rem);
   padding-inline-start: clamp(0rem, 4vw, 3rem);
   display: flex;
   flex-direction: column;
   justify-content: center;
-}
-
-.portrait-panel {
-  margin: 0;
-  inline-size: 100%;
-  border: 1px solid var(--border-strong);
-  background-color: var(--bg-surface-subtle);
-}
-
-.portrait-media {
-  position: relative;
-  aspect-ratio: 1 / 1;
-  overflow: hidden;
-  background-color: var(--bg-surface);
-}
-
-.portrait-media img {
-  inline-size: 100%;
-  block-size: 100%;
-  object-fit: cover;
-  object-position: center 40%;
-  filter: grayscale(100%) contrast(1.16) brightness(0.84);
-  transition: filter 320ms var(--ease-standard), transform 420ms var(--ease-standard);
-}
-
-.portrait-panel:hover .portrait-media img {
-  filter: grayscale(20%) contrast(1.08) brightness(0.88) saturate(0.72);
-  transform: scale(1.02);
-}
-
-/* Soft dark vignette + bottom edge fade so the sky melts into #080808 */
-.portrait-media::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(
-      to top,
-      rgba(8, 8, 8, 0.72) 0%,
-      rgba(8, 8, 8, 0.16) 34%,
-      transparent 60%
-    ),
-    radial-gradient(
-      circle at 50% 42%,
-      transparent 52%,
-      rgba(8, 8, 8, 0.42) 100%
-    );
-}
-
-.portrait-caption {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.8rem 1.1rem;
-  border-block-start: 1px solid var(--border-strong);
-  background-color: var(--bg-primary);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text-secondary);
-}
-
-.portrait-caption-accent {
-  color: var(--accent);
 }
 
 .dossier-panel {
@@ -481,25 +471,39 @@
 }
 
 @media (max-width: 920px) {
+  .hero-stage {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .hero-backdrop {
+    position: relative;
+    inline-size: 100%;
+    max-inline-size: 460px;
+    aspect-ratio: 963 / 880;
+    margin-inline: auto;
+    justify-content: center;
+  }
+
+  .hero-backdrop::after {
+    background:
+      linear-gradient(to right, var(--bg-primary) 0%, transparent 18%, transparent 82%, var(--bg-primary) 100%),
+      linear-gradient(to bottom, var(--bg-primary) 0%, transparent 20%, transparent 64%, var(--bg-primary) 100%);
+  }
+
   .hero-grid {
     grid-template-columns: 1fr;
   }
 
   .hero-main {
     padding-inline-end: 0;
-    padding-block-end: 2.5rem;
+    padding-block: 2.25rem 1.5rem;
   }
 
   .hero-side {
-    border-inline-start: 0;
     border-block-start: 1px solid var(--border-strong);
     padding-inline-start: 0;
     padding-block: 2.5rem 3rem;
-  }
-
-  .portrait-panel {
-    max-inline-size: 460px;
-    margin-inline: auto;
   }
 }
 
