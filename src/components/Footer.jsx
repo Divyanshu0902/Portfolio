@@ -1,4 +1,4 @@
-import { Github, Linkedin } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { profile } from '../data/profile';
 
 export default function Footer() {
@@ -7,8 +7,13 @@ export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="container footer-inner">
-        <p className="footer-text">
-          &copy; {year} {profile.name}
+        <p className="footer-brand">
+          <span>{profile.name}</span>
+          <span className="footer-meta">&copy; {year}</span>
+        </p>
+
+        <p className="footer-meta">
+          {profile.educationShort} · {profile.institutionShort}
         </p>
 
         <nav className="footer-links" aria-label="Social links">
@@ -18,8 +23,8 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <Github size={15} aria-hidden="true" />
             GitHub
+            <ArrowUpRight size={13} aria-hidden="true" />
             <span className="visually-hidden"> (opens in new tab)</span>
           </a>
 
@@ -29,8 +34,8 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <Linkedin size={15} aria-hidden="true" />
             LinkedIn
+            <ArrowUpRight size={13} aria-hidden="true" />
             <span className="visually-hidden"> (opens in new tab)</span>
           </a>
         </nav>

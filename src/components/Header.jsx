@@ -15,40 +15,41 @@ export default function Header() {
 
     if (sections.length === 0) return undefined;
 
-    const supportsScrollTargetGroup =
-      typeof CSS !== 'undefined' && CSS.supports?.('scroll-target-group: auto');
+    const updateActiveSection = () => {
+      const scrollY = window.scrollY;
+      const viewportBottom = scrollY + window.innerHeight;
+      const docHeight = document.documentElement.scrollHeight;
 
-    if (supportsScrollTargetGroup) {
-      const syncFromNative = () => {
-        const current = document.querySelector('.site-nav a:target-current');
-        const href = current?.getAttribute('href');
-        if (href?.startsWith('#')) {
-          setActiveId(href.slice(1));
+      if (scrollY < 40) {
+        setActiveId('home');
+        return;
+      }
+
+      if (viewportBottom >= docHeight - 24) {
+        setActiveId(sectionIds[sectionIds.length - 1]);
+        return;
+      }
+
+      const probe = scrollY + window.innerHeight * 0.35;
+      let current = sectionIds[0];
+      for (const section of sections) {
+        if (section.offsetTop <= probe) {
+          current = section.id;
         }
-      };
+      }
+      setActiveId(current);
+    };
 
-      syncFromNative();
-      document.addEventListener('scrollend', syncFromNative);
-      window.addEventListener('hashchange', syncFromNative);
+    updateActiveSection();
+    window.addEventListener('scroll', updateActiveSection, { passive: true });
+    window.addEventListener('resize', updateActiveSection, { passive: true });
+    window.addEventListener('hashchange', updateActiveSection);
 
-      return () => {
-        document.removeEventListener('scrollend', syncFromNative);
-        window.removeEventListener('hashchange', syncFromNative);
-      };
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.find((entry) => entry.isIntersecting);
-        if (visible?.target?.id) {
-          setActiveId(visible.target.id);
-        }
-      },
-      { rootMargin: '-40% 0px -50% 0px', threshold: 0 }
-    );
-
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    return () => {
+      window.removeEventListener('scroll', updateActiveSection);
+      window.removeEventListener('resize', updateActiveSection);
+      window.removeEventListener('hashchange', updateActiveSection);
+    };
   }, []);
 
   useEffect(() => {
@@ -88,10 +89,8 @@ export default function Header() {
           href="#home"
           onClick={() => handleNavClick('#home')}
         >
-          {profile.name}
-          <span className="site-logo-dot" aria-hidden="true">
-            .
-          </span>
+          <span className="site-logo-mark" aria-hidden="true" />
+          <span>{profile.name}</span>
         </a>
 
         <nav className="site-nav" aria-label="Primary">

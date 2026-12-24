@@ -2,16 +2,24 @@ export const profile = {
   name: 'Divyanshu Kumar',
   shortName: 'Divyanshu',
   title: 'Aspiring Software Developer',
-  heroHeading: "Hi, I'm Divyanshu.",
+  heroHeadingLines: ["Hi, I'm", 'Divyanshu.'],
   heroIntro:
-    "I'm a pre-final-year B.Tech undergraduate exploring software engineering, full-stack development and the fundamentals of computer science. Currently learning and building, with a growing interest in Edge AI and Agentic AI.",
+    "A software developer focused on building web and desktop applications, with a growing interest in applied AI.",
   education: 'B.Tech — Information Technology',
+  educationShort: 'B.Tech IT',
   institution: 'Heritage Institute of Technology, Kolkata',
+  institutionShort: 'HIT Kolkata',
   expectedGraduation: '2028',
   location: 'India',
+  focusSummary: 'Full-Stack · Edge AI · Agentic AI',
   email: 'divyanshuthakur.dev@gmail.com',
   githubUrl: 'https://github.com/Divyanshu0902',
+  githubHandle: 'github.com/Divyanshu0902',
   linkedinUrl: 'https://www.linkedin.com/in/divyanshu-kumar-166474272/',
+  // Resume PDF served from public/Divyanshu_Kumar_Resume.pdf
+  resumeUrl: '/Divyanshu_Kumar_Resume.pdf',
+  // Optional future profile photo path (e.g., '/images/profile.jpg').
+  avatarUrl: null,
 };
 
 export const navItems = [
@@ -20,4 +28,5 @@ export const navItems = [
   { label: 'Skills', href: '#skills' },
   { label: 'Projects', href: '#projects' },
   { label: 'Contact', href: '#contact' },
+  { label: 'Resume', href: '#resume' },
 ];

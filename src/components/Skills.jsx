@@ -4,28 +4,38 @@ export default function Skills() {
   return (
     <section id="skills" className="section" tabIndex={-1}>
       <div className="container">
-        <div className="section-header">
-          <span className="section-label">Skills</span>
-          <h2 className="section-title">Technologies I work with</h2>
+        <div className="skills-header-row">
+          <div>
+            <p className="section-eyebrow">02 / Skills</p>
+            <h2 className="section-title">
+              Tools &amp;
+              <br />
+              technologies
+            </h2>
+          </div>
           <p className="section-subtitle">
-            Core languages, frameworks, and tools I use across coursework and personal projects.
+            Core languages, frameworks, and tools I work with across coursework and personal
+            software projects.
           </p>
         </div>
 
-        <div className="skills-grid">
-          {skillCategories.map((category) => (
-            <div key={category.id} className="skill-group">
-              <h3 className="skill-group-title">{category.title}</h3>
-              <ul className="skill-list">
+        <ul className="skills-matrix">
+          {skillCategories.map((category, idx) => (
+            <li key={category.id} className="skill-row">
+              <span className="skill-row-index" aria-hidden="true">
+                {String(idx + 1).padStart(2, '0')}
+              </span>
+              <h3 className="skill-row-title">{category.title}</h3>
+              <ul className="skill-row-items">
                 {category.items.map((item) => (
-                  <li key={item} className="skill-item">
+                  <li key={item} className="skill-token">
                     {item}
                   </li>
                 ))}
               </ul>
-            </div>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

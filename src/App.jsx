@@ -5,6 +5,7 @@ import Skills from './components/Skills';
 import Projects from './components/Projects';
 import Exploring from './components/Exploring';
 import Contact from './components/Contact';
+import Resume from './components/Resume';
 import Footer from './components/Footer';
 
 export default function App() {
@@ -21,6 +22,7 @@ export default function App() {
         <Projects />
         <Exploring />
         <Contact />
+        <Resume />
       </main>
       <Footer />
     </>

@@ -2,21 +2,26 @@ export const skillCategories = [
   {
     id: 'languages',
     title: 'Languages',
-    items: ['C++', 'JavaScript'],
+    items: ['JavaScript', 'C/C++', 'Python'],
   },
   {
     id: 'frontend',
     title: 'Frontend',
-    items: ['HTML', 'CSS', 'React'],
+    items: ['HTML', 'CSS', 'React', 'Tailwind', 'Vite'],
   },
   {
     id: 'backend',
     title: 'Backend',
-    items: ['Node.js'],
+    items: ['Node.js', 'Express'],
+  },
+  {
+    id: 'databases',
+    title: 'Databases',
+    items: ['PostgreSQL', 'SQLite', 'MongoDB'],
   },
   {
     id: 'tools',
     title: 'Tools',
-    items: ['Git'],
+    items: ['Git', 'GitHub'],
   },
 ];
