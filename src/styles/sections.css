@@ -186,7 +186,6 @@
   inset-block: 0;
   inset-inline-end: 0;
   inline-size: min(58vw, 760px);
-  pointer-events: none;
   z-index: 0;
   overflow: hidden;
 }
@@ -206,6 +205,7 @@
   content: '';
   position: absolute;
   inset: 0;
+  pointer-events: none;
   background:
     linear-gradient(
       to right,
@@ -226,9 +226,9 @@
     );
 }
 
-.hero:hover .hero-backdrop img {
-  filter: grayscale(42%) contrast(0.96) brightness(0.72) saturate(0.55);
-  opacity: 0.8;
+.hero-backdrop:hover img {
+  filter: grayscale(100%) contrast(0.96) brightness(0.74);
+  opacity: 0.82;
 }
 
 .hero-grid {
@@ -237,6 +237,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1.18fr) minmax(300px, 0.92fr);
   align-items: stretch;
+  pointer-events: none;
 }
 
 .hero-main {
@@ -245,6 +246,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
+  pointer-events: auto;
 }
 
 .hero-title {
@@ -314,6 +316,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
+  pointer-events: auto;
 }
 
 .dossier-panel {
