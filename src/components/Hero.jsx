@@ -59,13 +59,28 @@ export default function Hero() {
 
           <aside
             className="hero-side"
-            aria-label="Profile summary"
+            aria-label="Profile portrait"
             data-slot="profile-media"
           >
             {profile.avatarUrl ? (
-              <div className="frame-brackets dossier-panel">
-                <img src={profile.avatarUrl} alt={profile.name} />
-              </div>
+              <figure className="portrait-panel frame-brackets">
+                <div className="portrait-media">
+                  <img
+                    src={profile.avatarUrl}
+                    alt={`${profile.name} standing by the river in Kolkata`}
+                    width="720"
+                    height="720"
+                    loading="eager"
+                    decoding="async"
+                  />
+                </div>
+                <figcaption className="portrait-caption">
+                  <span>Kolkata, IN</span>
+                  <span className="portrait-caption-accent">
+                    {profile.educationShort} &rsquo;{profile.expectedGraduation.slice(-2)}
+                  </span>
+                </figcaption>
+              </figure>
             ) : (
               <div className="dossier-panel frame-brackets">
                 <div className="dossier-header">

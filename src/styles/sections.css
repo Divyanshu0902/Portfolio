@@ -176,7 +176,7 @@
 
 .hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.85fr);
+  grid-template-columns: minmax(0, 1.18fr) minmax(300px, 0.92fr);
   align-items: stretch;
 }
 
@@ -248,14 +248,82 @@
   gap: 0.75rem;
 }
 
-/* Right Column — Architectural Spec Panel (image-free V1 slot) */
+/* Right Column — Editorial Portrait & Fallback Spec Panel */
 .hero-side {
   border-inline-start: 1px solid var(--border-strong);
-  padding-block: clamp(2.25rem, 5vw, 3.75rem);
+  padding-block: clamp(2.25rem, 5vw, 3.5rem);
   padding-inline-start: clamp(0rem, 4vw, 3rem);
   display: flex;
   flex-direction: column;
   justify-content: center;
+}
+
+.portrait-panel {
+  margin: 0;
+  inline-size: 100%;
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface-subtle);
+}
+
+.portrait-media {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background-color: var(--bg-surface);
+}
+
+.portrait-media img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+  filter: grayscale(100%) contrast(1.16) brightness(0.84);
+  transition: filter 320ms var(--ease-standard), transform 420ms var(--ease-standard);
+}
+
+.portrait-panel:hover .portrait-media img {
+  filter: grayscale(20%) contrast(1.08) brightness(0.88) saturate(0.72);
+  transform: scale(1.02);
+}
+
+/* Soft dark vignette + bottom edge fade so the sky melts into #080808 */
+.portrait-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      to top,
+      rgba(8, 8, 8, 0.72) 0%,
+      rgba(8, 8, 8, 0.16) 34%,
+      transparent 60%
+    ),
+    radial-gradient(
+      circle at 50% 42%,
+      transparent 52%,
+      rgba(8, 8, 8, 0.42) 100%
+    );
+}
+
+.portrait-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 1.1rem;
+  border-block-start: 1px solid var(--border-strong);
+  background-color: var(--bg-primary);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.portrait-caption-accent {
+  color: var(--accent);
 }
 
 .dossier-panel {
@@ -427,6 +495,11 @@
     border-block-start: 1px solid var(--border-strong);
     padding-inline-start: 0;
     padding-block: 2.5rem 3rem;
+  }
+
+  .portrait-panel {
+    max-inline-size: 460px;
+    margin-inline: auto;
   }
 }
 

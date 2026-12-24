@@ -18,8 +18,8 @@ export const profile = {
   linkedinUrl: 'https://www.linkedin.com/in/divyanshu-kumar-166474272/',
   // Resume PDF served from public/Divyanshu_Kumar_Resume.pdf
   resumeUrl: '/Divyanshu_Kumar_Resume.pdf',
-  // Optional future profile photo path (e.g., '/images/profile.jpg').
-  avatarUrl: null,
+  // Hero portrait served from public/images/profile.jpg
+  avatarUrl: '/images/profile.jpg',
 };
 
 export const navItems = [
