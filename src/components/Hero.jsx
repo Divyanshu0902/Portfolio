@@ -130,7 +130,7 @@ export default function Hero() {
             </div>
             <div className="hero-fact">
               <span className="hero-fact-value">{repoCount}</span>
-              <span className="hero-fact-label">Pinned Projects</span>
+              <span className="hero-fact-label">Selected Projects</span>
             </div>
             <div className="hero-fact">
               <span className="hero-fact-value">B.Tech</span>

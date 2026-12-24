@@ -195,8 +195,8 @@
   block-size: 100%;
   object-fit: cover;
   object-position: 50% 34%;
-  filter: grayscale(100%) contrast(0.92) brightness(0.68);
-  opacity: 0.72;
+  filter: grayscale(100%) contrast(1.0) brightness(0.78);
+  opacity: 0.8;
   transition: filter 360ms var(--ease-standard), opacity 360ms var(--ease-standard);
 }
 
@@ -210,25 +210,26 @@
     linear-gradient(
       to right,
       var(--bg-primary) 0%,
-      rgba(8, 8, 8, 0.94) 16%,
-      rgba(8, 8, 8, 0.4) 34%,
-      rgba(8, 8, 8, 0.08) 62%,
-      rgba(8, 8, 8, 0.35) 86%,
+      rgba(8, 8, 8, 0.82) 12%,
+      rgba(8, 8, 8, 0.24) 28%,
+      transparent 46%,
+      transparent 82%,
+      rgba(8, 8, 8, 0.22) 92%,
       var(--bg-primary) 100%
     ),
     linear-gradient(
       to bottom,
-      var(--bg-primary) 0%,
-      rgba(8, 8, 8, 0.25) 18%,
-      transparent 35%,
-      transparent 70%,
+      rgba(8, 8, 8, 0.55) 0%,
+      rgba(8, 8, 8, 0.12) 14%,
+      transparent 28%,
+      transparent 68%,
       var(--bg-primary) 100%
     );
 }
 
 .hero-backdrop:hover img {
-  filter: grayscale(100%) contrast(0.96) brightness(0.74);
-  opacity: 0.82;
+  filter: grayscale(100%) contrast(1.04) brightness(0.84);
+  opacity: 0.88;
 }
 
 .hero-grid {
