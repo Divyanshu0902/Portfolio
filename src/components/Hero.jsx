@@ -13,8 +13,8 @@ export default function Hero() {
             <img
               src={profile.avatarUrl}
               alt=""
-              width="963"
-              height="880"
+              width="870"
+              height="795"
               loading="eager"
               decoding="async"
             />
