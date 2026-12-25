@@ -10,7 +10,7 @@ export const profile = {
   institution: 'Heritage Institute of Technology, Kolkata',
   institutionShort: 'HIT Kolkata',
   expectedGraduation: '2028',
-  location: 'India',
+  location: 'Kolkata, India',
   focusSummary: 'Full-Stack · Edge AI · Agentic AI',
   email: 'divyanshuthakur.dev@gmail.com',
   githubUrl: 'https://github.com/Divyanshu0902',
