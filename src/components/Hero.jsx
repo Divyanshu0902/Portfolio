@@ -120,34 +120,6 @@ export default function Hero() {
           </div>
         </div>
       </div>
-
-      <div className="hero-strip">
-        <div className="container hero-strip-inner">
-          <div className="hero-facts">
-            <div className="hero-fact">
-              <span className="hero-fact-value">{profile.expectedGraduation}</span>
-              <span className="hero-fact-label">Expected Grad</span>
-            </div>
-            <div className="hero-fact">
-              <span className="hero-fact-value">{repoCount}</span>
-              <span className="hero-fact-label">Selected Projects</span>
-            </div>
-            <div className="hero-fact">
-              <span className="hero-fact-value">B.Tech</span>
-              <span className="hero-fact-label">Information Tech</span>
-            </div>
-          </div>
-
-          <p className="hero-flow" aria-label="Core focus areas">
-            <span className="hero-flow-line" aria-hidden="true" />
-            <span>Software</span>
-            <span className="hero-flow-arrow" aria-hidden="true">→</span>
-            <span>Full-Stack</span>
-            <span className="hero-flow-arrow" aria-hidden="true">→</span>
-            <span>Edge &amp; Agentic AI</span>
-          </p>
-        </div>
-      </div>
     </section>
   );
 }

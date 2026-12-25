@@ -1,7 +1,7 @@
 export const profile = {
   name: 'Divyanshu Kumar',
   shortName: 'Divyanshu',
-  title: 'Aspiring Software Developer',
+  title: 'Aspiring SWE',
   heroHeadingLines: ["Hi, I'm", 'Divyanshu.'],
   heroIntro:
     "A software developer focused on building web and desktop applications, with a growing interest in applied AI.",

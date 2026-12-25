@@ -2,7 +2,7 @@ import { profile } from '../data/profile';
 
 export default function About() {
   return (
-    <section id="about" className="section section--surface" tabIndex={-1}>
+    <section id="about" className="section section--surface section--about" tabIndex={-1}>
       <div className="container">
         <div className="about-layout">
           <div>
@@ -32,27 +32,29 @@ export default function About() {
                 interest in applying emerging technologies to practical software solutions.
               </p>
             </div>
-
-            <dl className="about-meta-grid" aria-label="Education details">
-              <div className="meta-cell">
-                <dt className="meta-term">Degree</dt>
-                <dd className="meta-value">{profile.education}</dd>
-              </div>
-              <div className="meta-cell">
-                <dt className="meta-term">Institution</dt>
-                <dd className="meta-value">{profile.institution}</dd>
-              </div>
-              <div className="meta-cell">
-                <dt className="meta-term">Expected Graduation</dt>
-                <dd className="meta-value">{profile.expectedGraduation}</dd>
-              </div>
-              <div className="meta-cell">
-                <dt className="meta-term">Location</dt>
-                <dd className="meta-value">{profile.location}</dd>
-              </div>
-            </dl>
           </div>
         </div>
+      </div>
+
+      <div className="about-strip">
+        <dl className="container about-facts" aria-label="Education details">
+          <div className="about-fact">
+            <dt className="about-fact-label">Degree</dt>
+            <dd className="about-fact-value">{profile.education}</dd>
+          </div>
+          <div className="about-fact">
+            <dt className="about-fact-label">Institution</dt>
+            <dd className="about-fact-value">{profile.institution}</dd>
+          </div>
+          <div className="about-fact">
+            <dt className="about-fact-label">Expected Graduation</dt>
+            <dd className="about-fact-value">{profile.expectedGraduation}</dd>
+          </div>
+          <div className="about-fact">
+            <dt className="about-fact-label">Location</dt>
+            <dd className="about-fact-value">{profile.location}</dd>
+          </div>
+        </dl>
       </div>
     </section>
   );
